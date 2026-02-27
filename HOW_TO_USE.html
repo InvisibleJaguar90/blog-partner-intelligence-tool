@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>How to Use — Blog Partner Intelligence Tool</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 720px;
+      margin: 60px auto;
+      padding: 0 30px;
+      color: #1a1a1a;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 4px;
+    }
+    h2 {
+      font-size: 18px;
+      margin-top: 40px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 4px;
+    }
+    h3 {
+      font-size: 15px;
+      margin-top: 20px;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      color: #555;
+      font-size: 14px;
+      margin-bottom: 36px;
+    }
+    code, .cmd {
+      background: #f3f3f3;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      padding: 2px 6px;
+    }
+    .cmd-block {
+      background: #f3f3f3;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-family: "Courier New", monospace;
+      font-size: 13px;
+      padding: 12px 16px;
+      margin: 10px 0;
+      display: block;
+    }
+    .note {
+      background: #fffbe6;
+      border-left: 4px solid #f0c040;
+      padding: 10px 14px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    th {
+      text-align: left;
+      background: #f3f3f3;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+    }
+    td {
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      vertical-align: top;
+    }
+    .step-number {
+      display: inline-block;
+      background: #1a1a1a;
+      color: white;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      text-align: center;
+      line-height: 24px;
+      font-size: 13px;
+      margin-right: 8px;
+      font-family: sans-serif;
+    }
+    @media print {
+      body { margin: 40px auto; }
+      .no-print { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>How to Use the Blog Partner Intelligence Tool</h1>
+  <p class="subtitle">A step-by-step guide for first-time users — no technical experience required.</p>
+
+  <p>This tool analyzes a blog or publisher website and automatically writes a partner brief for you — including a site overview, audience profile, content themes, and tailored pitch ideas for Nestron. You run it once per site, and it does the rest.</p>
+
+  <h2><span class="step-number">1</span> Open a Terminal Window</h2>
+  <p>A terminal is a text-based window where you type commands directly to your computer. Think of it like a text message conversation with your Mac.</p>
+  <ol>
+    <li>Press <strong>Command + Space</strong> to open Spotlight Search</li>
+    <li>Type <strong>Terminal</strong> and press <strong>Enter</strong></li>
+    <li>A window will open with a blinking cursor — that is your terminal, and it is ready for input</li>
+  </ol>
+
+  <h2><span class="step-number">2</span> Navigate to the Project Folder</h2>
+  <p>You need to tell the terminal where the tool lives on your computer. Type the following command exactly as shown and press <strong>Enter</strong>:</p>
+  <span class="cmd-block">cd /Users/acb/Documents/claude-project/blog-partner-intelligence-tool</span>
+  <p>The text in the terminal will change to confirm you are now in the right folder. You only need to do this once each time you open a fresh terminal window.</p>
+
+  <h2><span class="step-number">3</span> Run the Tool on a Blog URL</h2>
+  <p>Type the following command, replacing the example with the blog you want to analyze, then press <strong>Enter</strong>:</p>
+  <span class="cmd-block">python main.py https://www.example-blog.com</span>
+
+  <h3>Example — to analyze Tiny House Talk:</h3>
+  <span class="cmd-block">python main.py https://tinyhousetalk.com</span>
+
+  <div class="note">
+    <strong>URL rules:</strong><br>
+    Always start with <code>https://</code> — copy-paste directly from your browser to avoid typos.<br>
+    Do not add anything after the main domain (no <code>/about</code> or <code>/articles</code> at the end).
+  </div>
+
+  <h2><span class="step-number">4</span> Wait for It to Finish</h2>
+  <p>You will see text appearing in the terminal as the tool runs — this is normal. It is showing you its progress as it reads the site. <strong>Do not close the terminal window while it is running.</strong></p>
+  <p>It typically takes <strong>30 to 90 seconds</strong> per site. When it is done, the blinking cursor will return, ready for your next command.</p>
+
+  <h2><span class="step-number">5</span> Find Your Results</h2>
+
+  <h3>Option A — Open the brief directly</h3>
+  <p>In Finder, navigate to the project folder and open:</p>
+  <span class="cmd-block">results / [site name] / brief.md</span>
+  <p>For example, after running Tiny House Talk, your brief will be at:</p>
+  <span class="cmd-block">results / tinyhousetalk.com / brief.md</span>
+  <p>Open <code>brief.md</code> with any text editor. On a Mac, TextEdit works fine.</p>
+
+  <h3>Option B — Browse all briefs in one place</h3>
+  <p>Inside the project folder, find the <code>outputs</code> folder and double-click <code>index.html</code> to open it in your browser. It shows a clickable index of every site you have analyzed, updated after each run.</p>
+
+  <h2><span class="step-number">6</span> Analyze Your Next Site</h2>
+  <p>Go back to your terminal and run the tool again with the next URL on your list:</p>
+  <span class="cmd-block">python main.py https://www.next-blog.com</span>
+  <p>Repeat for each site. Each one gets its own folder inside <code>results/</code>.</p>
+
+  <h2>Quick Reference</h2>
+  <table>
+    <tr>
+      <th>What you want to do</th>
+      <th>What to type in terminal</th>
+    </tr>
+    <tr>
+      <td>Navigate to the project</td>
+      <td><code>cd /Users/acb/Documents/claude-project/blog-partner-intelligence-tool</code></td>
+    </tr>
+    <tr>
+      <td>Analyze a site</td>
+      <td><code>python main.py https://www.sitename.com</code></td>
+    </tr>
+    <tr>
+      <td>Find your brief</td>
+      <td>Open <code>results / [sitename] / brief.md</code> in Finder</td>
+    </tr>
+    <tr>
+      <td>Browse all briefs</td>
+      <td>Open <code>outputs / index.html</code> in your browser</td>
+    </tr>
+  </table>
+
+  <h2>If Something Goes Wrong</h2>
+  <ul>
+    <li><strong>Error message appears</strong> — check that your URL starts with <code>https://</code> and has no spaces in it</li>
+    <li><strong>Terminal closes or freezes</strong> — open a fresh terminal window and start from Step 2</li>
+    <li><strong>Brief looks incomplete or thin</strong> — some sites block automated tools; try running it once more, and if it still looks thin, note it and move on to the next site</li>
+  </ul>
+
+</body>
+</html>
